@@ -15,4 +15,32 @@ VS側でエラーを解消してもUnity側が参照してくれない<br>
 [Missing reference between 'Assembly-CSharp' and 'Tests' assembly, created with Assembly Definition](https://answers.unity.com/questions/1540387/missing-reference-between-assembly-csharp-and-test.html)<br>
 Editorフォルダに入れる必要があるらしい
 
+# Presenterからviewのインタフェースの参照
+## インターフェースのGetComponent
+方法としては可能<br>
+ただ、同じComponentが複数あった場合に区別がつかない（名前などですることは可能だが、変更があった場合に手間が大きくなる）<br>
+
+## インターフェースのSerialize
+[【Unity】インターフェイスをSerialize出来るようにするSerializeReferenceのための表示attributeを作ってみた](https://qiita.com/tsukimi_neko/items/7922b2433ed4d8616cce)を入れた<br>
+そのまま使用したら```InvalidOperationException: Cannot assign an object deriving from UnityEngine.Object to a managed reference. This is not supported.```のエラーが出た<br>
+「UnityEngine.Object」の派生クラスは参照できませんというエラーらしい<br>
+ViewがMonobihaviorを継承していたせいだった<br>
+とりあえず、今は使用していないのでMonobihaviorの継承を削除して解消した<br>
+<br>
+以下色々出たが、Monobihaviorを削除したクラスを別のオブジェクトにアタッチしていたのが原因だった<br>
+アタッチを削除して解消された<br>
+```
+You are trying to replace or create a Prefab from the instance 'CalenderPresenter' that contains the script 'TextView', which does not derive from MonoBehaviour. This is not allowed.
+Please change the script to derive from MonoBehaviour or remove it from the GameObject.
+UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
+```
+["the script needs to derive from monobehaviour"](https://answers.unity.com/questions/406899/the-script-needs-to-derive-from-monobehaviour.html)
+```
+'View.TextView' is missing the class attribute 'ExtensionOfNativeClass'!
+UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
+```
+['スクリプト名' is missing the class attribute 'ExtensionOfNativeClass'!　とエラーが出る。](https://teratail.com/questions/322531)
+
+[【Unity】SerializeReferenceをちゃんと理解する](https://light11.hatenadiary.com/entry/2020/07/09/201906)<br>
+
 
