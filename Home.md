@@ -43,4 +43,14 @@ UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
 
 [【Unity】SerializeReferenceをちゃんと理解する](https://light11.hatenadiary.com/entry/2020/07/09/201906)<br>
 
+# カレンダーのマス目作成について
+数が42個もあって手動のアタッチは面倒なのでinstantiateしたい<br>
+instantiateにはMonobihaviorを継承している必要があるのでinterfaceだけを参照する状態ではできない<br>
+~1. ButtonのViewにMonobihaviorを継承したものを作成する~<br>
+~2. 1のクラスを参照するクラスを作成する（SerializeFieldしたいのでMonobihaviorを継承している必要がある）~<br>
+どのように考えても、インターフェースから参照する道が見えない。<br>
+オブジェクトの作成はクラスを使用し、作成したオブジェクトはインタフェースを参照する方法にする。
+
+
+
 
